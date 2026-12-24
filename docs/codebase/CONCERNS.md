@@ -1,6 +1,6 @@
 # Codebase Concerns
 
-> Código analizado: `cba355330d38d7e8a7ff56c33dbf1a275983908c`
+> Código analizado: `ea0d3d8a927b4b610218fdb3d677e96592968279`
 > Skill configurado: `dsanchor/knowledge-base-poc/skills/acquire-codebase-knowledge@0205208ddd355a41ddf4936838748f74047f08fa`
 > Nota: las severidades son valoraciones estáticas a partir del código; no se han verificado con pruebas ni tráfico real.
 
@@ -16,6 +16,7 @@
 | med | Sin paginación en el listado por cliente | `NotificationController.java:35-36`; `NotificationRepository.java:8` (devuelve `List`) | Un cliente con muchas notificaciones produce respuestas grandes sin límite | [ASK USER] confirmar volumen esperado; añadir `Pageable` si aplica |
 | med | Esquema gestionado con `ddl-auto=update` sobre H2 de fichero | `src/main/resources/application.properties:3-4` | Cambios de entidad se aplican en silencio; no hay migraciones versionadas ni control de datos en producción | Adoptar migraciones (p. ej. Flyway) antes de un despliegue real; [ASK USER] confirmar base de datos de producción |
 | low | Longitudes y patrones duplicados entre DTO y entidad | `NotificationController.java:23-25` (`{1,80}`, `{1,40}`); `domain/Notification.java:16-18` (`length = 80`, `length = 40`) | Un cambio en una capa sin la otra provoca rechazos o errores de base de datos | Centralizar constantes |
+| low | Sin `.gitignore`: el fichero H2 de ejecución (`./data/`) no está excluido de Git | `git ls-files` (ningún `.gitignore`); `src/main/resources/application.properties:3` | El fichero de base de datos generado al ejecutar el servicio puede añadirse por error a un commit | Añadir `.gitignore` que excluya `data/` y `target/` |
 
 ### 2) Technical Debt
 
@@ -53,7 +54,7 @@ No hay Dependabot, Snyk, SECURITY.md ni escaneo de dependencias en el repositori
 
 | Area | Why fragile | Churn signal | Safe change strategy |
 |------|-------------|-------------|----------------------|
-| `service/NotificationService.java` | Contiene toda la lógica de idempotencia y de conflicto (`NotificationService.java:17-27`) | Churn no disponible: el scan reporta un único commit (`cba3553 Generate and publish relationship knowledge`) | Cubrir con tests antes de cambiar la lógica de conflicto; el test actual solo prueba un caso (`NotificationServiceTest.java:15-22`) |
+| `service/NotificationService.java` | Contiene toda la lógica de idempotencia y de conflicto (`NotificationService.java:17-27`) | Churn no medible: el clon disponible tiene un único commit (`ea0d3d8`) | Cubrir con tests antes de cambiar la lógica de conflicto; el test actual solo prueba un caso (`NotificationServiceTest.java:15-22`) |
 | `domain/Notification.java` | Entidad usada en API, persistencia y servicio; sus longitudes se repiten en el controlador | Churn no disponible | Cambiar tamaños en las dos capas a la vez; añadir migración si el esquema ya tiene datos |
 | `api/NotificationController.java` | Contrato HTTP completo y validación | Churn no disponible | Cualquier cambio de respuesta es un cambio de contrato: [ASK USER] confirmar consumidores |
 
@@ -72,7 +73,7 @@ Churn: el scan muestra todos los ficheros con un solo cambio (`git log`), por lo
 
 ### 7) Evidence
 
-- Scan: "CODE METRICS" (32 ficheros escaneados, 887 líneas; incluye `.github/skills/` sin rastrear), "HIGH-CHURN FILES" (un único commit), "TODO / FIXME / HACK" (sin coincidencias en `src/`), "SECURITY & COMPLIANCE" (sin configuraciones)
+- Scan: "CODE METRICS" (33 ficheros escaneados, 887 líneas; incluye `.github/skills/` sin rastrear y el scan temporal), "HIGH-CHURN FILES" (un único commit), "TODO / FIXME / HACK" (sin coincidencias en `src/`), "SECURITY & COMPLIANCE" (sin configuraciones)
 - `src/main/java/com/example/bank/notification/api/NotificationController.java:23-36`
 - `src/main/java/com/example/bank/notification/service/NotificationService.java:17-39`
 - `src/main/java/com/example/bank/notification/repository/NotificationRepository.java:8`
