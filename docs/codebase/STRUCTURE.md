@@ -1,6 +1,6 @@
 # Codebase Structure
 
-> Código analizado: `cba355330d38d7e8a7ff56c33dbf1a275983908c`
+> Código analizado: `ea0d3d8a927b4b610218fdb3d677e96592968279`
 > Skill configurado: `dsanchor/knowledge-base-poc/skills/acquire-codebase-knowledge@0205208ddd355a41ddf4936838748f74047f08fa`
 > Nota: el directorio `.github/skills/` está sin rastrear (`git status`): lo instala el propio workflow para esta ejecución y no forma parte del código del servicio.
 
@@ -18,7 +18,7 @@
 | `.github/workflows/publish-codebase-docs.yml` | Workflow que publica en Azure Blob cinco documentos de `docs/codebase/` y `docs/graph/RELATIONSHIPS.md` al hacer push a `main`; no forma parte del servicio | `.github/workflows/publish-codebase-docs.yml:3-10,59-65,119` |
 | `.github/aw/actions-lock.json` | Lock de acciones del workflow gh-aw | `.github/aw/actions-lock.json` |
 | `.gitattributes` | Marca `.github/workflows/*.lock.yml` como generado | `.gitattributes:1` |
-| `docs/codebase/` | Documentación generada (estos documentos) | `mkdir -p docs/codebase` en `.github/workflows/generate-codebase-knowledge.md:17` |
+| `docs/codebase/` | Documentación generada (estos documentos) | `mkdir -p docs/codebase` en `.github/workflows/generate-codebase-knowledge.md:19` |
 | `.github/skills/` | Skill instalado en la ejecución (sin rastrear) | `git status`; `.github/workflows/generate-codebase-knowledge.md:12` |
 
 No existen `README`, `Dockerfile`, `docker-compose*`, `mvnw`, `.mvn/`, `.gitignore` ni `.editorconfig` en el repositorio rastreado (`git ls-files`; búsqueda por glob sin coincidencias).
@@ -51,7 +51,7 @@ Solo hay una clase de aplicación, un controlador, un servicio, una entidad, un 
 
 ### 5) Evidence
 
-- `git ls-files` (lista completa de 20 ficheros rastreados)
+- `git ls-files` (lista completa de 21 ficheros rastreados)
 - `pom.xml:3,5,13`
 - `src/main/java/com/example/bank/notification/NotificationApplication.java:7-8`
 - `src/main/java/com/example/bank/notification/api/NotificationController.java:20-21`
