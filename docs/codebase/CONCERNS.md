@@ -1,6 +1,6 @@
 # Codebase Concerns
 
-> Código analizado: `b7e16af8778445ac17ebb91c7f2f1b41b4e64410`
+> Código analizado: `cba355330d38d7e8a7ff56c33dbf1a275983908c`
 > Skill configurado: `dsanchor/knowledge-base-poc/skills/acquire-codebase-knowledge@0205208ddd355a41ddf4936838748f74047f08fa`
 > Nota: las severidades son valoraciones estáticas a partir del código; no se han verificado con pruebas ni tráfico real.
 
@@ -53,7 +53,7 @@ No hay Dependabot, Snyk, SECURITY.md ni escaneo de dependencias en el repositori
 
 | Area | Why fragile | Churn signal | Safe change strategy |
 |------|-------------|-------------|----------------------|
-| `service/NotificationService.java` | Contiene toda la lógica de idempotencia y de conflicto (`NotificationService.java:17-27`) | Churn no disponible: el scan reporta un único commit (`b7e16af Add codebase knowledge workflow`) | Cubrir con tests antes de cambiar la lógica de conflicto; el test actual solo prueba un caso (`NotificationServiceTest.java:15-22`) |
+| `service/NotificationService.java` | Contiene toda la lógica de idempotencia y de conflicto (`NotificationService.java:17-27`) | Churn no disponible: el scan reporta un único commit (`cba3553 Generate and publish relationship knowledge`) | Cubrir con tests antes de cambiar la lógica de conflicto; el test actual solo prueba un caso (`NotificationServiceTest.java:15-22`) |
 | `domain/Notification.java` | Entidad usada en API, persistencia y servicio; sus longitudes se repiten en el controlador | Churn no disponible | Cambiar tamaños en las dos capas a la vez; añadir migración si el esquema ya tiene datos |
 | `api/NotificationController.java` | Contrato HTTP completo y validación | Churn no disponible | Cualquier cambio de respuesta es un cambio de contrato: [ASK USER] confirmar consumidores |
 
@@ -72,7 +72,7 @@ Churn: el scan muestra todos los ficheros con un solo cambio (`git log`), por lo
 
 ### 7) Evidence
 
-- Scan: "CODE METRICS" (23 ficheros, 887 líneas), "HIGH-CHURN FILES" (un único commit), "TODO / FIXME / HACK" (sin coincidencias en `src/`), "SECURITY & COMPLIANCE" (sin configuraciones)
+- Scan: "CODE METRICS" (32 ficheros escaneados, 887 líneas; incluye `.github/skills/` sin rastrear), "HIGH-CHURN FILES" (un único commit), "TODO / FIXME / HACK" (sin coincidencias en `src/`), "SECURITY & COMPLIANCE" (sin configuraciones)
 - `src/main/java/com/example/bank/notification/api/NotificationController.java:23-36`
 - `src/main/java/com/example/bank/notification/service/NotificationService.java:17-39`
 - `src/main/java/com/example/bank/notification/repository/NotificationRepository.java:8`
