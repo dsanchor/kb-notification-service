@@ -1,6 +1,6 @@
 # External Integrations
 
-> Código analizado: `b7e16af8778445ac17ebb91c7f2f1b41b4e64410`
+> Código analizado: `cba355330d38d7e8a7ff56c33dbf1a275983908c`
 > Skill configurado: `dsanchor/knowledge-base-poc/skills/acquire-codebase-knowledge@0205208ddd355a41ddf4936838748f74047f08fa`
 
 ## Core Sections (Required)
@@ -11,8 +11,11 @@
 |--------|---------------------------|---------|------------|-------------|----------|
 | Cliente HTTP entrante (productor de eventos) | API REST entrante | Recibe notificaciones en `POST /api/v1/notifications` y las consulta por `GET` | Ninguna: no hay Spring Security ni filtros de autenticación en `pom.xml` ni `src/` | [TODO] | `NotificationController.java:21,29-36`; `pom.xml:7` |
 | Productor de eventos de transferencias | Desconocido | Origen de `eventId`, `customerId`, `transferId` y `type` | [TODO] | [TODO] | [TODO] no identificable en el repositorio |
+| Azure Blob Storage (contenedores `github-knowledge` y `graph-knowledge`); pipeline de CI, no del servicio | Almacenamiento de objetos externo (escritura desde CI) | Publicación de documentos de conocimiento al hacer push a `main` | OIDC con `azure/login@v2`; cuenta y cliente vía variables de repositorio, sin valores versionados | [TODO] | `.github/workflows/publish-codebase-docs.yml:14,32-33,43-48,58,121` |
 
 Búsqueda sin coincidencias en `src/` y `pom.xml` para clientes HTTP salientes (`RestTemplate`, `WebClient`, `HttpClient`, `FeignClient`), colas y mensajería: no hay integraciones salientes ni colas en el código.
+
+Pipeline de publicación (no forma parte del servicio): publica solo ARCHITECTURE, CONVENTIONS, INTEGRATIONS, STACK y STRUCTURE (`.github/workflows/publish-codebase-docs.yml:59-65`); TESTING y CONCERNS no se publican. [ASK USER] ¿Es intencional esta lista?
 
 ### 2) Data Stores
 
@@ -30,6 +33,7 @@ Consola H2 o acceso de administración: [TODO] no está configurada (`spring.h2.
 - Credential sources: ninguna. `application.properties` no define usuario ni contraseña de base de datos; Spring usa los valores por defecto de H2.
 - Hardcoding checks: no se encontraron credenciales en `src/` ni en `application.properties`.
 - Rotation or lifecycle notes: no aplica en el código actual. [TODO] confirmar si la base de datos de producción tendrá credenciales propias.
+- Pipeline de publicación: autenticación OIDC (`id-token: write`, `publish-codebase-docs.yml:14`; `azure/login@v2`, `:43-48`); el fichero no referencia secretos.
 
 ### 4) Reliability and Failure Behavior
 
@@ -52,6 +56,7 @@ Consola H2 o acceso de administración: [TODO] no está configurada (`spring.h2.
 - `src/main/resources/application.properties:1-5`
 - `src/test/java/com/example/bank/notification/NotificationServiceTest.java:12`
 - `pom.xml:7-11` (dependencias de base de datos y web; ausencia de actuator y security)
+- `.github/workflows/publish-codebase-docs.yml:14,32-33,43-48,58-65,121`
 
 ## Extended Sections (Optional)
 

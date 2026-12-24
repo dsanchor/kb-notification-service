@@ -1,8 +1,8 @@
 # Testing Patterns
 
-> Código analizado: `b7e16af8778445ac17ebb91c7f2f1b41b4e64410`
+> Código analizado: `cba355330d38d7e8a7ff56c33dbf1a275983908c`
 > Skill configurado: `dsanchor/knowledge-base-poc/skills/acquire-codebase-knowledge@0205208ddd355a41ddf4936838748f74047f08fa`
-> Nota: los comandos de test **no se ejecutaron** en esta ejecución (Java/Maven no estaban disponibles). El resultado de los tests es [TODO].
+> Nota: los comandos de test **no se ejecutaron** en esta ejecución: el comando Maven fue denegado por el entorno. El resultado de los tests es [TODO].
 
 ## Core Sections (Required)
 
