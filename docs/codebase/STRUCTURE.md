@@ -1,6 +1,6 @@
 # Codebase Structure
 
-> Código analizado: `ea0d3d8a927b4b610218fdb3d677e96592968279`
+> Código analizado: `efdebfb149ae4096b7b5c99b1744cd4d78d69ce3`
 > Skill configurado: `dsanchor/knowledge-base-poc/skills/acquire-codebase-knowledge@0205208ddd355a41ddf4936838748f74047f08fa`
 > Nota: el directorio `.github/skills/` está sin rastrear (`git status`): lo instala el propio workflow para esta ejecución y no forma parte del código del servicio.
 
@@ -25,7 +25,7 @@ No existen `README`, `Dockerfile`, `docker-compose*`, `mvnw`, `.mvn/`, `.gitigno
 
 ### 2) Entry Points
 
-- Main runtime entry: `src/main/java/com/example/bank/notification/NotificationApplication.java:7-8` (`@SpringBootApplication` y `main`).
+- Main runtime entry: `src/main/java/com/example/bank/notification/NotificationApplication.java:6-8` (`@SpringBootApplication` y `main`).
 - Secondary entry points (worker/cli/jobs): NONE. No hay `@Scheduled`, listeners ni comandos CLI en `src/`.
 - How entry is selected (script/config): `spring-boot-maven-plugin` en `pom.xml:13` y la clase `main`; no hay `Main-Class` ni `start-class` explícito. Ejecución concreta: [TODO] (no se ejecutó Maven).
 
@@ -36,7 +36,7 @@ Los paquetes siguen una organización por capas bajo `com.example.bank.notificat
 | Boundary | What belongs here | What must not be here |
 |----------|-------------------|------------------------|
 | `api/` (`NotificationController.java`) | Endpoints REST, DTO de petición (`NotificationRequest`, líneas 23-26) | Lógica de negocio o acceso a repositorio |
-| `service/` (`NotificationService.java`) | Reglas de idempotencia y consultas, transacciones (`@Transactional`) | Códigos HTTP por convención, pero lanza `ResponseStatusException` con estados HTTP (líneas 23, 33): ver `CONCERNS.md` |
+| `service/` (`NotificationService.java`) | Reglas de idempotencia y consultas, transacciones (`@Transactional`) | Mapeo HTTP; sin embargo lanza `ResponseStatusException` (líneas 23, 33): ver `CONCERNS.md` |
 | `repository/` (`NotificationRepository.java`) | Interfaz Spring Data `JpaRepository<Notification, String>` y consulta derivada (línea 8) | Lógica de negocio |
 | `domain/` (`Notification.java`) | Entidad JPA `notification_requests` y enums `Type`, `Status` | Lógica de HTTP o de persistencia de consultas |
 

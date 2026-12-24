@@ -1,6 +1,6 @@
 # Architecture
 
-> Código analizado: `ea0d3d8a927b4b610218fdb3d677e96592968279`
+> Código analizado: `efdebfb149ae4096b7b5c99b1744cd4d78d69ce3`
 > Skill configurado: `dsanchor/knowledge-base-poc/skills/acquire-codebase-knowledge@0205208ddd355a41ddf4936838748f74047f08fa`
 
 ## Core Sections (Required)
