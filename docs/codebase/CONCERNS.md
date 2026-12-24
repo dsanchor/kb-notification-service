@@ -1,6 +1,6 @@
 # Codebase Concerns
 
-> Código analizado: `efdebfb149ae4096b7b5c99b1744cd4d78d69ce3`
+> Código analizado: `0e562f90eea377ca0c09e0ba40e2a824b6ec0484`
 > Skill configurado: `dsanchor/knowledge-base-poc/skills/acquire-codebase-knowledge@0205208ddd355a41ddf4936838748f74047f08fa`
 > Nota: las severidades son valoraciones estáticas a partir del código; no se han verificado con pruebas ni tráfico real.
 
@@ -54,7 +54,7 @@ No hay Dependabot, Snyk, SECURITY.md ni escaneo de dependencias en el repositori
 
 | Area | Why fragile | Churn signal | Safe change strategy |
 |------|-------------|-------------|----------------------|
-| `service/NotificationService.java` | Contiene toda la lógica de idempotencia y de conflicto (`NotificationService.java:17-27`) | Churn no medible: el clon disponible tiene un único commit (`efdebfb`) | Cubrir con tests antes de cambiar la lógica de conflicto; el test actual solo prueba un caso (`NotificationServiceTest.java:15-22`) |
+| `service/NotificationService.java` | Contiene toda la lógica de idempotencia y de conflicto (`NotificationService.java:17-27`) | Churn no medible: el clon disponible tiene un único commit (`0e562f9`) | Cubrir con tests antes de cambiar la lógica de conflicto; el test actual solo prueba un caso (`NotificationServiceTest.java:15-22`) |
 | `domain/Notification.java` | Entidad usada en API, persistencia y servicio; sus longitudes se repiten en el controlador | Churn no disponible | Cambiar tamaños en las dos capas a la vez; añadir migración si el esquema ya tiene datos |
 | `api/NotificationController.java` | Contrato HTTP completo y validación | Churn no disponible | Cualquier cambio de respuesta es un cambio de contrato: [ASK USER] confirmar consumidores |
 
